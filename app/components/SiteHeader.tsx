@@ -1,4 +1,7 @@
 import Link from "next/link";
+import { Suspense } from "react";
+import HeaderAuth from "./HeaderAuth";
+import { loginLinkClass } from "./headerStyles";
 import ThemeToggle from "./ThemeToggle";
 
 const navLinks = [
@@ -25,12 +28,16 @@ export default function SiteHeader() {
             </Link>
           ))}
           <ThemeToggle />
-          <Link
-            href="/login"
-            className="ml-1 rounded-md bg-white px-3 py-2 font-medium text-crimson hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-white"
+          {/* Reads the login cookie, so it streams in; until then it looks logged out. */}
+          <Suspense
+            fallback={
+              <Link href="/login" className={loginLinkClass}>
+                Log in
+              </Link>
+            }
           >
-            Log in
-          </Link>
+            <HeaderAuth />
+          </Suspense>
         </nav>
       </div>
     </header>

@@ -17,8 +17,14 @@
   - Shared pieces for later loops: `app/components/LocationCard.tsx`, `OpenBadge.tsx` (computes open/closed in the browser, because Cache Components is on), `AttributeChips.tsx` and `icons.tsx`. Badge and banner colors are theme colors in `app/globals.css`.
   - Loop 2 added `/find`: the filter form (`app/find/FindSpot.tsx`), the ranking in `lib/ranking.ts` (hard filters, soft score, no-match fallback, "include places closing soon"), and `app/components/MatchChips.tsx` (✓/✗/? chips). Filters are kept in the URL, so the back button restores them. `app/components/useMinute.ts` (`useNow`) is the shared browser clock that `OpenBadge` and the ranking use. `LocationCard` takes optional children for extra content.
   - Noise now uses the same scale as crowd and outlets: Low / Moderate / High. The Outlets filter works as a minimum.
-- **Next:** Loop 3, Login with Supabase (section 10).
-- **Local preview:** `npm run dev -- --port 3100`, then open http://localhost:3100
+- **Loop 3 (Login)** was approved, committed and pushed on 2026-12-10.
+  - Supabase project created by Megha, with "Confirm email" off. The Project URL and publishable key are in `.env.local` (never committed). The same two values go into Vercel in Loop 6.
+  - `lib/supabase/`: `client.ts` (browser), `server.ts` (`createClient()` and `getCurrentUser()`, which awaits `io()` so Supabase's clock check never runs during prerender), `proxy.ts` (`updateSession`), called from the root `proxy.ts` (Next 16's name for middleware) to refresh the session on every request.
+  - `/login` (`app/login/`): Log in / Sign up switch, server actions in `actions.ts` with a clear message for wrong password, email already registered and password too short. After login it goes to `?next=` (checked by `lib/safeNext.ts`), so Loop 4's heart button can send logged-out students to `/login?next=/locations/...`.
+  - Header: `HeaderAuth.tsx` (behind `<Suspense>`) shows "Log in" (`LoginLink.tsx`, adds `?next=` for the current page) or the email plus `LogoutButton.tsx`. After login/logout the actions call `refresh()`, not `revalidatePath` (that rebuilt every page and caused prerender errors).
+  - Grader test account is in section 11.
+- **Next:** Loop 4, Favorites (section 10).
+- **Local preview:** `npm run dev -- --port 3100`, then open http://localhost:3100. Production check: `npm run build`, then `npm run start -- --port 3102`.
 - **GitHub:** https://github.com/meghakeez/studyscout (public, branch `master`)
 - **Vercel URL:** not deployed yet.
 
@@ -291,10 +297,10 @@ Each location gets a score based on the student's preferences:
 - [x] Commit and push.
 
 **Loop 3: Login (Supabase)**
-- [ ] **You:** create a Supabase project and turn off "Confirm email" under Authentication → Sign In / Providers.
-- [ ] **You:** paste the Project URL and publishable key into `.env.local`.
-- [ ] `/login` page with sign up, log in and log out.
-- [ ] Commit and push.
+- [x] **You:** create a Supabase project and turn off "Confirm email" under Authentication → Sign In / Providers.
+- [x] **You:** paste the Project URL and publishable key into `.env.local`.
+- [x] `/login` page with sign up, log in and log out.
+- [x] Commit and push.
 
 **Loop 4: Favorites**
 - [ ] Write `supabase/schema.sql` for the `favorites` table and its security rules. **You** run it in the Supabase SQL Editor.
@@ -320,7 +326,9 @@ Each location gets a score based on the student's preferences:
 - [ ] GitHub repository link
 - [ ] GitHub repository set to **Public**
 - [ ] "Made for MIS325, Washington State University" in the app's footer
-- [ ] Test account: username and password
+- [x] Test account: username and password (created 2026-12-10 in the StudyScout Supabase project)
+  - Username: `tester@studyscount.com`
+  - Password: `StudyScout!3`
 - [ ] Video recording demonstrating the application
 - [ ] Section 5: Reflection, written in the form
 
@@ -350,3 +358,5 @@ Every change Megha asks for gets added here with its date, so new chats know why
 | 2026-12-10 | Megha (Loop 2): noise uses the same scale as crowd and outlets, Low / Moderate / High. "Quiet" is now "Low" everywhere. |
 | 2026-12-10 | Megha (Loop 2): the Noise filter lists Low / Moderate / High / Any (High added). |
 | 2026-12-10 | Megha (Loop 2): the Outlets filter lists Low / Moderate / High / Any instead of "Moderate+". It still works as a minimum. |
+| 2026-12-10 | Megha (Loop 3): kept Supabase for login (required by the course, needed for the grader test account and favorites). |
+| 2026-12-10 | Megha (Loop 3): grader test account created and saved in section 11 (`tester@studyscount.com`). |
