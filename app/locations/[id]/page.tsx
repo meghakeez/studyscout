@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { getLocation, locations } from "@/data/locations";
 import { DAY_KEYS, DAY_NAMES, formatDayHours } from "@/lib/hours";
 import { attributeList } from "@/app/components/AttributeChips";
+import FavoriteButton from "@/app/components/FavoriteButton";
 import LocationBanner from "@/app/components/LocationBanner";
 import OpenBadge from "@/app/components/OpenBadge";
 import { AlertIcon, ClockIcon, PinIcon } from "@/app/components/icons";
@@ -43,8 +44,9 @@ export default async function LocationPage({ params }: PageProps<"/locations/[id
             <PinIcon className="mt-0.5 h-4 w-4 shrink-0" />
             {location.address}
           </p>
-          <div className="mt-4">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
             <OpenBadge location={location} size="lg" />
+            <FavoriteButton locationId={location.id} locationName={location.name} variant="full" />
           </div>
           <p className="mt-4 text-base">{location.description}</p>
         </div>

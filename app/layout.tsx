@@ -3,6 +3,8 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import SiteHeader from "./components/SiteHeader";
 import SiteFooter from "./components/SiteFooter";
+import { FavoritesProvider } from "./components/FavoritesProvider";
+import { getFavoriteState } from "@/lib/favorites";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -22,6 +24,8 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  // Start the login + saved spots lookup without waiting for it. Each heart waits on its own.
+  const favorites = getFavoriteState();
   return (
     <html
       lang="en"
@@ -34,7 +38,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="flex min-h-full flex-col font-sans">
         <SiteHeader />
-        <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8">{children}</main>
+        <FavoritesProvider state={favorites}>
+          <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8">{children}</main>
+        </FavoritesProvider>
         <SiteFooter />
       </body>
     </html>

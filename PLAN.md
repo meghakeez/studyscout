@@ -23,7 +23,14 @@
   - `/login` (`app/login/`): Log in / Sign up switch, server actions in `actions.ts` with a clear message for wrong password, email already registered and password too short. After login it goes to `?next=` (checked by `lib/safeNext.ts`), so Loop 4's heart button can send logged-out students to `/login?next=/locations/...`.
   - Header: `HeaderAuth.tsx` (behind `<Suspense>`) shows "Log in" (`LoginLink.tsx`, adds `?next=` for the current page) or the email plus `LogoutButton.tsx`. After login/logout the actions call `refresh()`, not `revalidatePath` (that rebuilt every page and caused prerender errors).
   - Grader test account is in section 11.
-- **Next:** Loop 4, Favorites (section 10).
+- **Loop 4 (Favorites)** was approved, committed and pushed on 2026-12-10.
+  - `supabase/schema.sql` creates the `favorites` table (unique per user and location, Row Level Security: each student sees, adds and removes only their own rows). Megha ran it in the Supabase SQL Editor.
+  - `lib/favorites.ts`: `getFavoriteState()` (logged in? + saved ids, newest first), wrapped in React `cache()`. The root layout starts it without awaiting and passes the promise to `app/components/FavoritesProvider.tsx`. Each heart reads it with `use()` behind its own `<Suspense>` (the pattern in Next's "authentication with Cache Components" guide).
+  - `app/components/FavoriteButton.tsx`: variants `icon` (cards), `full` (Save/Saved on the detail page) and `remove` (Favorites page). Flips instantly (`useOptimistic`), ignores taps while saving, and logged out it's a link to `/login?next=<this page + filters>`. `LocationCard` shows it next to the name (`heart={false}` hides it).
+  - `app/favorites/actions.ts` (`setFavorite`) re-checks the login, treats "already saved" (error 23505) as success and calls `refresh()`.
+  - `/favorites` redirects logged-out visitors to `/login?next=/favorites`, lists saved spots with "Remove from favorites", and has a "No favorites yet" empty state.
+  - The tester account has two saved spots from testing (Holland/Terrell, CUB Quiet Lounge).
+- **Next:** Loop 5, Polish (section 10).
 - **Local preview:** `npm run dev -- --port 3100`, then open http://localhost:3100. Production check: `npm run build`, then `npm run start -- --port 3102`.
 - **GitHub:** https://github.com/meghakeez/studyscout (public, branch `master`)
 - **Vercel URL:** not deployed yet.
@@ -303,10 +310,10 @@ Each location gets a score based on the student's preferences:
 - [x] Commit and push.
 
 **Loop 4: Favorites**
-- [ ] Write `supabase/schema.sql` for the `favorites` table and its security rules. **You** run it in the Supabase SQL Editor.
-- [ ] Save/unsave heart button on cards and the detail page.
-- [ ] `/favorites` page, which requires login.
-- [ ] Commit and push.
+- [x] Write `supabase/schema.sql` for the `favorites` table and its security rules. **You** run it in the Supabase SQL Editor.
+- [x] Save/unsave heart button on cards and the detail page.
+- [x] `/favorites` page, which requires login.
+- [x] Commit and push.
 
 **Loop 5: Polish**
 - [ ] Mobile layout check, accessibility review and empty states.
@@ -360,4 +367,5 @@ Every change Megha asks for gets added here with its date, so new chats know why
 | 2026-12-10 | Megha (Loop 2): the Outlets filter lists Low / Moderate / High / Any instead of "Moderate+". It still works as a minimum. |
 | 2026-12-10 | Megha (Loop 3): kept Supabase for login (required by the course, needed for the grader test account and favorites). |
 | 2026-12-10 | Megha (Loop 3): grader test account created and saved in section 11 (`tester@studyscount.com`). |
+| 2026-12-10 | Megha (Loop 4): ran `supabase/schema.sql` in the Supabase SQL Editor and approved Favorites as built (heart on cards, Save/Saved on the detail page, `/favorites` sends logged-out visitors to log in). |
 | 2026-12-10 | Megha (Loop 3): the login boxes get a grey outline when clicked, not red, so it doesn't look like an error. Errors keep the red border. |
