@@ -12,10 +12,12 @@
 - **Workflow:** each feature (loop in section 10) is built in its **own new chat**. A new chat starts by reading this file and CLAUDE.md, then continues with the next unchecked loop.
 - After a loop is built, Claude shows Megha the result and **waits for approval** before committing and pushing.
 - After approval, Claude updates this section, sections 10 and 12, and the revision log, commits and pushes, and then starts a new chat for the next loop.
-- **Done:** Loop 0 (Setup) and Loop 1 (Directory and details) were approved, committed and pushed on 2026-12-10.
+- **Done:** Loop 0 (Setup), Loop 1 (Directory and details) and Loop 2 (Find a Spot) were approved, committed and pushed on 2026-12-10.
   - Loop 1 added `data/locations.ts` (the 10 locations), `lib/hours.ts` (open now, closes at, next opening, in Pullman time), category placeholder banners, the home directory grid and the `/locations/[id]` detail page.
   - Shared pieces for later loops: `app/components/LocationCard.tsx`, `OpenBadge.tsx` (computes open/closed in the browser, because Cache Components is on), `AttributeChips.tsx` and `icons.tsx`. Badge and banner colors are theme colors in `app/globals.css`.
-- **Next:** Loop 2, Find a Spot (filters and ranking) (section 10).
+  - Loop 2 added `/find`: the filter form (`app/find/FindSpot.tsx`), the ranking in `lib/ranking.ts` (hard filters, soft score, no-match fallback, "include places closing soon"), and `app/components/MatchChips.tsx` (✓/✗/? chips). Filters are kept in the URL, so the back button restores them. `app/components/useMinute.ts` (`useNow`) is the shared browser clock that `OpenBadge` and the ranking use. `LocationCard` takes optional children for extra content.
+  - Noise now uses the same scale as crowd and outlets: Low / Moderate / High. The Outlets filter works as a minimum.
+- **Next:** Loop 3, Login with Supabase (section 10).
 - **Local preview:** `npm run dev -- --port 3100`, then open http://localhost:3100
 - **GitHub:** https://github.com/meghakeez/studyscout (public, branch `master`)
 - **Vercel URL:** not deployed yet.
@@ -60,10 +62,10 @@ Students filter the locations by their needs and get a ranked list. They can sav
 
 ### Use case 1: Find a study location
 1. The student opens **Find a Spot** and picks preferences:
-   - Noise: Quiet / Moderate / Any
+   - Noise: Low / Moderate / High / Any
    - Crowd: Low / Moderate / High / Any
    - Wi-Fi needed: yes/no
-   - Outlets: Any / at least Moderate / High
+   - Outlets: Low / Moderate / High / Any (a minimum: picking Moderate also accepts High)
    - Study type: Individual / Group / Any
    - Study duration: how many hours they plan to stay (for example 1, 2, 3 or 4+)
 2. The app checks each location against the preferences and today's operating hours.
@@ -106,15 +108,15 @@ Noise, crowd and study type come from the Stage 2 form (CUB Common Area and Roos
 | # | Location | Type | Noise | Crowd | Study type | Wi-Fi | Power outlets |
 |---|---|---|---|---|---|---|---|
 | 1 | Spark (Academic Innovation Hub) | Campus building | Moderate | Moderate | Both | Yes (WSU Wireless) | Moderate |
-| 2 | Holland/Terrell Libraries | Library | Quiet | Moderate | Both | Yes (WSU Wireless) | High |
-| 3 | Owen Science & Engineering Library | Library | Quiet | Low | Both | Yes (WSU Wireless) | High |
-| 4 | CUB Quiet Lounge | Student union | Quiet | Low | Individual | Yes (WSU Wireless) | High |
+| 2 | Holland/Terrell Libraries | Library | Low | Moderate | Both | Yes (WSU Wireless) | High |
+| 3 | Owen Science & Engineering Library | Library | Low | Low | Both | Yes (WSU Wireless) | High |
+| 4 | CUB Quiet Lounge | Student union | Low | Low | Individual | Yes (WSU Wireless) | High |
 | 5 | CUB Common Area | Student union | High | High | Both | Yes (WSU Wireless) | High |
 | 6 | Chinook Student Center | Student center | Moderate | Moderate | Both | Yes (WSU Wireless) | Moderate |
 | 7 | Pups & Cups Cafe (250 E Main St) | Coffee shop | Moderate | Moderate | Both | Yes | High |
 | 8 | Roost Coffee & Market (125 SE Spring St #102) | Coffee shop | High | High | Both | Yes | Low |
 | 9 | Neill's Coffee & Ice Cream (230 E Main St) | Coffee shop | Moderate | Moderate | Both | Yes ⚠️ | Low |
-| 10 | Neill Public Library (210 N Grand Ave) | Public library | Quiet | Low | Both | Yes (free, no password) | Moderate |
+| 10 | Neill Public Library (210 N Grand Ave) | Public library | Low | Low | Both | Yes (free, no password) | Moderate |
 
 **Wi-Fi notes:**
 - WSU Wireless is the campus-wide network (WSU login). Visitors can use WSU Guest.
@@ -171,7 +173,7 @@ Hours change between semesters, summer and finals. The app shows a note: *"Hours
 ### In code: `data/locations.ts`
 ```ts
 type Level = "Low" | "Moderate" | "High";
-type Noise = "Quiet" | "Moderate" | "High";
+type Noise = Level; // Low / Moderate / High
 type StudyType = "Individual" | "Group" | "Both";
 type DayHours = { open: string; close: string } | "closed" | null; // "closed" = closed all day, null = unknown, "HH:MM" 24h (close before open = after midnight)
 
@@ -222,7 +224,7 @@ Each location gets a score based on the student's preferences:
   - Study type matches, or the location is "Both": +2
   - Outlets meet the chosen minimum: +2
 - Results are sorted by score, then by name.
-- Each card shows "✓ Quiet ✓ Wi-Fi ✗ Outlets: Low", so students can see why a location ranked where it did.
+- Each card shows "✓ Low noise ✓ Wi-Fi ✗ Outlets: Low", so students can see why a location ranked where it did.
 - **Unknown values** (`null`) are not hard filtered. They show as "Unknown" with a small warning, so no location is hidden just because data is missing.
 - **No-match fallback:** if no location meets *all* the chosen criteria, show every location that meets *at least one*.
   - They're ranked by how many criteria they meet, then by score.
@@ -283,10 +285,10 @@ Each location gets a score based on the student's preferences:
 - [x] Commit and push.
 
 **Loop 2: Find a Spot (filters and ranking)**
-- [ ] Filter form on `/find`: noise, crowd, Wi-Fi, outlets, study type, duration.
-- [ ] Ranking logic (section 7), with match/miss chips on each card.
-- [ ] Edge cases: no matches, closed now, closing soon, unknown values.
-- [ ] Commit and push.
+- [x] Filter form on `/find`: noise, crowd, Wi-Fi, outlets, study type, duration.
+- [x] Ranking logic (section 7), with match/miss chips on each card.
+- [x] Edge cases: no matches, closed now, closing soon, unknown values.
+- [x] Commit and push.
 
 **Loop 3: Login (Supabase)**
 - [ ] **You:** create a Supabase project and turn off "Confirm email" under Authentication → Sign In / Providers.
@@ -345,3 +347,6 @@ Every change Megha asks for gets added here with its date, so new chats know why
 | 2026-12-10 | Megha: hours source labels in the app should sound official instead of "Provided by Megha" (see section 5). |
 | 2026-12-10 | Megha: removed the "Not confirmed, check before you go" tag next to the hours source. It's a school project, so it isn't needed. The ⚠️ marks stay in this file only. |
 | 2026-12-10 | Workflow: pause for approval after each step. Each new feature gets its own new chat that reads PLAN.md. Every revision gets logged here. |
+| 2026-12-10 | Megha (Loop 2): noise uses the same scale as crowd and outlets, Low / Moderate / High. "Quiet" is now "Low" everywhere. |
+| 2026-12-10 | Megha (Loop 2): the Noise filter lists Low / Moderate / High / Any (High added). |
+| 2026-12-10 | Megha (Loop 2): the Outlets filter lists Low / Moderate / High / Any instead of "Moderate+". It still works as a minimum. |

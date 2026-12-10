@@ -2,7 +2,7 @@
 // Megha's values (noise, crowd, study type, outlets, CUB and Spark hours) win over research.
 
 export type Level = "Low" | "Moderate" | "High";
-export type Noise = "Quiet" | "Moderate" | "High";
+export type Noise = Level; // Low / Moderate / High, same scale as crowd and outlets
 export type StudyType = "Individual" | "Group" | "Both";
 export type Category =
   | "Library"
@@ -87,7 +87,7 @@ export const locations: Location[] = [
     address: "WSU Pullman campus",
     description:
       "WSU's main library, with quiet floors for focused study and spaces for group work.",
-    noise: "Quiet",
+    noise: "Low",
     crowd: "Moderate",
     studyType: "Both",
     wifi: true,
@@ -111,7 +111,7 @@ export const locations: Location[] = [
     onCampus: true,
     address: "WSU Pullman campus",
     description: "A quiet, low-traffic science and engineering library. Good for solo focus.",
-    noise: "Quiet",
+    noise: "Low",
     crowd: "Low",
     studyType: "Both",
     wifi: true,
@@ -135,7 +135,7 @@ export const locations: Location[] = [
     onCampus: true,
     address: "Compton Union Building (CUB), WSU Pullman campus",
     description: "A quiet lounge inside the CUB for individual study.",
-    noise: "Quiet",
+    noise: "Low",
     crowd: "Low",
     studyType: "Individual",
     wifi: true,
@@ -263,7 +263,7 @@ export const locations: Location[] = [
     onCampus: false,
     address: "210 N Grand Ave, Pullman, WA",
     description: "Pullman's city library: quiet, uncrowded, with free Wi-Fi.",
-    noise: "Quiet",
+    noise: "Low",
     crowd: "Low",
     studyType: "Both",
     wifi: true,

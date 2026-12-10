@@ -15,7 +15,7 @@ export function attributeList(location: Location) {
       key: "noise",
       label: "Noise",
       value: location.noise,
-      chip: location.noise === "Quiet" ? "Quiet" : `${location.noise} noise`,
+      chip: `${location.noise} noise`,
       Icon: VolumeIcon,
     },
     {

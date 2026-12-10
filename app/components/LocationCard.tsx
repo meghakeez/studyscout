@@ -1,10 +1,17 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import type { Location } from "@/data/locations";
 import AttributeChips from "./AttributeChips";
 import LocationBanner from "./LocationBanner";
 import OpenBadge from "./OpenBadge";
 
-export default function LocationCard({ location }: { location: Location }) {
+type Props = {
+  location: Location;
+  /** Extra content under the open badge, like Find a Spot's match chips. */
+  children?: ReactNode;
+};
+
+export default function LocationCard({ location, children }: Props) {
   return (
     <article className="group relative flex w-full flex-col overflow-hidden rounded-xl border border-line bg-surface shadow-sm transition hover:shadow-md focus-within:ring-2 focus-within:ring-crimson">
       <LocationBanner category={location.category} image={location.image} alt={location.name} />
@@ -26,6 +33,7 @@ export default function LocationCard({ location }: { location: Location }) {
         <div>
           <OpenBadge location={location} />
         </div>
+        {children}
         <AttributeChips location={location} />
       </div>
     </article>
