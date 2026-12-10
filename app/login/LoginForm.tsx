@@ -4,7 +4,7 @@ import { useActionState, useState } from "react";
 import { authenticate, type AuthMode, type AuthState } from "./actions";
 
 const inputClass =
-  "mt-1 block w-full rounded-lg border bg-background px-3 py-3 text-base text-foreground placeholder:text-muted focus:outline-2 focus:outline-offset-1 focus:outline-crimson";
+  "mt-1 block w-full rounded-lg border bg-background px-3 py-3 text-base text-foreground placeholder:text-muted focus:outline-2 focus:outline-offset-1 focus:outline-muted";
 
 export default function LoginForm({ next }: { next: string }) {
   const [mode, setMode] = useState<AuthMode>("login");

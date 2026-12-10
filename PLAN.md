@@ -360,3 +360,4 @@ Every change Megha asks for gets added here with its date, so new chats know why
 | 2026-12-10 | Megha (Loop 2): the Outlets filter lists Low / Moderate / High / Any instead of "Moderate+". It still works as a minimum. |
 | 2026-12-10 | Megha (Loop 3): kept Supabase for login (required by the course, needed for the grader test account and favorites). |
 | 2026-12-10 | Megha (Loop 3): grader test account created and saved in section 11 (`tester@studyscount.com`). |
+| 2026-12-10 | Megha (Loop 3): the login boxes get a grey outline when clicked, not red, so it doesn't look like an error. Errors keep the red border. |
