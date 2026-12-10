@@ -29,16 +29,21 @@
   - `app/components/FavoriteButton.tsx`: variants `icon` (cards), `full` (Save/Saved on the detail page) and `remove` (Favorites page). Flips instantly (`useOptimistic`), ignores taps while saving, and logged out it's a link to `/login?next=<this page + filters>`. `LocationCard` shows it next to the name (`heart={false}` hides it).
   - `app/favorites/actions.ts` (`setFavorite`) re-checks the login, treats "already saved" (error 23505) as success and calls `refresh()`.
   - `/favorites` redirects logged-out visitors to `/login?next=/favorites`, lists saved spots with "Remove from favorites", and has a "No favorites yet" empty state.
-  - The tester account has two saved spots from testing (Holland/Terrell, CUB Quiet Lounge).
+  - The tester account has two saved spots from testing (Holland/Terrell Libraries, Pups & Cups Cafe, as of Loop 6).
 - **Loop 5 (Polish)** was approved, committed and pushed on 2026-12-10.
   - Phone header is 2 rows (logo + 🌙 + login, then the 3 links spread evenly); the email is hidden on phones (screen readers still hear it). `app/components/NavLinks.tsx` marks the current page (`aria-current`, underline) behind `<Suspense>`; shared header classes live in `headerStyles.ts`. Every tap target is at least 44px.
   - New `app/not-found.tsx` for unknown addresses (header, footer, two buttons). Not-found pages are rebuilt in the browser, which wiped the `dark` class, so `ThemeToggle` re-applies the saved theme on mount.
   - Accessibility: "Skip to main content" link (`<main id="main">`), card names are h3 under a section heading (`LocationCard headingLevel`, Favorites uses 2), heart buttons keep one label ("Save X to favorites") with `aria-pressed`, focus outlines use `accent-text` (crimson was only 2:1 in dark mode), `prefers-reduced-motion` turns off transitions. Text contrast passes in both themes.
   - Loading states: `app/components/Skeletons.tsx` (`CardSkeleton`, `FindSkeleton`) with screen-reader "Loading…" on Find a Spot, Favorites and Log in.
-- **Next:** Loop 6, Deploy to Vercel (section 10).
+- **Loop 6 (Deploy)** was approved, committed and pushed on 2026-12-10.
+  - Megha created the Vercel project `studyscout` (team MIS325, Hobby) from `meghakeez/studyscout`, branch `master`, preset Next.js. She added `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (Production and Preview, marked sensitive) **before** the first deploy, because `NEXT_PUBLIC_` values are baked in at build time. If they ever change, redeploy. She did not add Vercel's Supabase integration (it would make a new, empty database).
+  - Supabase → Authentication → URL Configuration: Site URL is the Vercel URL, and `https://studyscout-five.vercel.app/**` is in Redirect URLs.
+  - Live site tested: every page, 404 page, filters, light/dark, phone width (375px, no sideways scroll), footer on every page, grader login, save and remove a favorite.
+  - Every push to `master` redeploys automatically.
+- **Next:** the remaining submission items in section 11: video recording and the Section 5 reflection (both done by Megha).
 - **Local preview:** `npm run dev -- --port 3100`, then open http://localhost:3100. Production check: `npm run build`, then `npm run start -- --port 3102`.
 - **GitHub:** https://github.com/meghakeez/studyscout (public, branch `master`)
-- **Vercel URL:** not deployed yet.
+- **Vercel URL:** https://studyscout-five.vercel.app
 
 ---
 
@@ -325,19 +330,19 @@ Each location gets a score based on the student's preferences:
 - [x] Commit and push.
 
 **Loop 6: Deploy**
-- [ ] **You:** on Vercel, click Create Project, import the `studyscout` repo and deploy.
-- [ ] **You:** add the Supabase environment variables in Vercel from `.env.local`, then redeploy.
-- [ ] Test the live site: sign up, log in, save a favorite, use the filters, and check it on your phone.
-- [ ] Create a **test account** for the grader.
+- [x] **You:** on Vercel, click Create Project, import the `studyscout` repo and deploy.
+- [x] **You:** add the Supabase environment variables in Vercel from `.env.local`, then redeploy.
+- [x] Test the live site: sign up, log in, save a favorite, use the filters, and check it on your phone.
+- [x] Create a **test account** for the grader. (Already made in Loop 3; confirmed it logs in on the live site.)
 
 ---
 
 ## 11. Submission checklist (Stage 2 form)
 
-- [ ] Application link (Vercel URL)
-- [ ] GitHub repository link
-- [ ] GitHub repository set to **Public**
-- [ ] "Made for MIS325, Washington State University" in the app's footer
+- [x] Application link (Vercel URL): https://studyscout-five.vercel.app
+- [x] GitHub repository link: https://github.com/meghakeez/studyscout
+- [x] GitHub repository set to **Public**
+- [x] "Made for MIS325, Washington State University" in the app's footer
 - [x] Test account: username and password (created 2026-12-10 in the StudyScout Supabase project)
   - Username: `tester@studyscount.com`
   - Password: `StudyScout!3`
@@ -375,3 +380,4 @@ Every change Megha asks for gets added here with its date, so new chats know why
 | 2026-12-10 | Megha (Loop 4): ran `supabase/schema.sql` in the Supabase SQL Editor and approved Favorites as built (heart on cards, Save/Saved on the detail page, `/favorites` sends logged-out visitors to log in). |
 | 2026-12-10 | Megha (Loop 3): the login boxes get a grey outline when clicked, not red, so it doesn't look like an error. Errors keep the red border. |
 | 2026-12-10 | Megha (Loop 5): approved all 14 polish fixes from the review (compact phone header, 44px taps, new 404 page, theme kept on not-found pages, skip link, heading order, heart labels, visible focus outlines, reduced motion, loading placeholders, login email wrapping). |
+| 2026-12-10 | Megha (Loop 6): deployed to Vercel at https://studyscout-five.vercel.app with the env vars added before the first build, set the Supabase Site URL and Redirect URL, and approved the live-site test. |
