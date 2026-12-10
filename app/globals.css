@@ -1,26 +1,46 @@
 @import "tailwindcss";
 
+/* Dark mode is driven by a "dark" class on <html> (set from the saved choice or the device setting). */
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f7f7f8;
+  --surface: #ffffff;
+  --foreground: #1f2328;
+  --muted: #5e6a71;
+  --line: #e5e7eb;
+  --crimson: #981e32;
+  --crimson-dark: #7a1828;
+  --accent-text: #981e32;
+  color-scheme: light;
+}
+
+.dark {
+  --background: #121416;
+  --surface: #1c1f23;
+  --foreground: #e8eaed;
+  --muted: #a4adb3;
+  --line: #2e3338;
+  --crimson: #981e32;
+  --crimson-dark: #7a1828;
+  --accent-text: #f2909f;
+  color-scheme: dark;
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
   --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-crimson: var(--crimson);
+  --color-crimson-dark: var(--crimson-dark);
+  --color-accent-text: var(--accent-text);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
 }
