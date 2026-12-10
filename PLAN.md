@@ -12,10 +12,10 @@
 - **Workflow:** each feature (loop in section 10) is built in its **own new chat**. A new chat starts by reading this file and CLAUDE.md, then continues with the next unchecked loop.
 - After a loop is built, Claude shows Megha the result and **waits for approval** before committing and pushing.
 - After approval, Claude updates this section, sections 10 and 12, and the revision log, commits and pushes, and then starts a new chat for the next loop.
-- **Now:** Loop 0 (Setup) is built and waiting for Megha's approval to commit and push.
-- **Next:** Loop 1, Directory and details.
+- **Done:** Loop 0 (Setup) was approved, committed and pushed on 2026-12-10.
+- **Next:** Loop 1, Directory and details (section 10).
 - **Local preview:** `npm run dev -- --port 3100`, then open http://localhost:3100
-- **GitHub:** not created yet. It will be `github.com/meghakeez/studyscout` (public).
+- **GitHub:** https://github.com/meghakeez/studyscout (public, branch `master`)
 - **Vercel URL:** not deployed yet.
 
 ---
@@ -267,7 +267,7 @@ Each location gets a score based on the student's preferences:
 - [x] Add a project `CLAUDE.md` with these rules: footer on every page, keep PLAN.md up to date, never commit `.env.local`.
 - [x] Add a shared layout with the header and the "Made for MIS325, Washington State University" footer.
 - [x] Light and dark theme with a header toggle (section 9).
-- [ ] Commit. Create a **public** GitHub repo named `studyscout` and push. *(Waiting for Megha's approval.)*
+- [x] Commit. Create a **public** GitHub repo named `studyscout` and push.
 
 **Loop 1: Directory and details**
 - [ ] Fill the ⚠️ gaps in the dataset (section 5).
