@@ -28,7 +28,7 @@ export default function LoginForm({ next }: { next: string }) {
             type="button"
             aria-pressed={mode === m}
             onClick={() => setMode(m)}
-            className={`min-h-11 rounded-md px-3 py-2 text-base font-medium transition-colors focus-visible:outline-2 focus-visible:outline-crimson ${
+            className={`min-h-11 rounded-md px-3 py-2 text-base font-medium transition-colors focus-visible:outline-2 focus-visible:outline-accent-text ${
               mode === m ? "bg-surface text-accent-text shadow-sm" : "text-muted hover:text-foreground"
             }`}
           >
@@ -82,7 +82,7 @@ export default function LoginForm({ next }: { next: string }) {
               type="button"
               onClick={() => setShowPassword((s) => !s)}
               aria-label={showPassword ? "Hide password" : "Show password"}
-              className="absolute inset-y-0 right-1 my-1 min-w-14 rounded-md px-2 text-sm font-medium text-accent-text hover:bg-chip focus-visible:outline-2 focus-visible:outline-crimson"
+              className="absolute inset-y-0 right-1 my-1 min-w-14 rounded-md px-2 text-sm font-medium text-accent-text hover:bg-chip focus-visible:outline-2 focus-visible:outline-accent-text"
             >
               {showPassword ? "Hide" : "Show"}
             </button>
@@ -107,7 +107,7 @@ export default function LoginForm({ next }: { next: string }) {
         <button
           type="submit"
           disabled={pending}
-          className="min-h-12 w-full rounded-lg bg-crimson px-4 py-3 text-base font-semibold text-white hover:bg-crimson-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crimson disabled:opacity-70"
+          className="min-h-12 w-full rounded-lg bg-crimson px-4 py-3 text-base font-semibold text-white hover:bg-crimson-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text disabled:opacity-70"
         >
           {pending ? (isSignup ? "Creating account…" : "Logging in…") : isSignup ? "Create account" : "Log in"}
         </button>

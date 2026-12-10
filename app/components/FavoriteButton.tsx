@@ -17,7 +17,7 @@ type Variant = "icon" | "full" | "remove";
 type Props = { locationId: string; locationName: string; variant?: Variant };
 
 const base =
-  "relative z-10 inline-flex min-h-11 items-center justify-center gap-2 rounded-full border font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crimson";
+  "relative z-10 inline-flex min-h-11 items-center justify-center gap-2 rounded-full border font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text";
 
 function classFor(variant: Variant, saved: boolean) {
   if (variant === "icon") {
@@ -110,12 +110,10 @@ function FavoriteToggle({ locationId, locationName, variant = "icon" }: Props) {
     });
   }
 
-  const label =
-    variant === "remove"
-      ? `Remove ${locationName} from favorites`
-      : shownSaved
-        ? `Remove ${locationName} from favorites`
-        : `Save ${locationName} to favorites`;
+  // The heart and Save buttons are toggles: the name stays the same and aria-pressed says whether it's saved.
+  // The tooltip says what a tap will do.
+  const label = variant === "remove" ? `Remove ${locationName} from favorites` : `Save ${locationName} to favorites`;
+  const tooltip = variant === "remove" || shownSaved ? `Remove ${locationName} from favorites` : label;
 
   return (
     <div className={variant === "remove" ? "relative z-10 w-full" : "relative z-10"}>
@@ -125,7 +123,7 @@ function FavoriteToggle({ locationId, locationName, variant = "icon" }: Props) {
         aria-pressed={variant === "remove" ? undefined : shownSaved}
         aria-label={label}
         aria-busy={pending}
-        title={label}
+        title={tooltip}
         className={`${classFor(variant, shownSaved)} ${pending ? "cursor-progress" : ""}`}
       >
         <Content variant={variant} saved={shownSaved} pending={pending} />

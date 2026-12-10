@@ -1,6 +1,7 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useLayoutEffect, useSyncExternalStore } from "react";
+import { headerButtonClass } from "./headerStyles";
 
 type Theme = "light" | "dark";
 
@@ -26,9 +27,30 @@ function setTheme(next: Theme) {
   listeners.forEach((listener) => listener());
 }
 
+/** The saved choice, or the device setting on a first visit. */
+function savedTheme(): Theme {
+  try {
+    const saved = localStorage.getItem("theme");
+    if (saved === "light" || saved === "dark") return saved;
+  } catch {
+    // Storage blocked: fall back to the device setting.
+  }
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+
 export default function ThemeToggle() {
   // On the server there is no theme yet, so render a neutral button until the browser takes over.
   const theme = useSyncExternalStore<Theme | null>(subscribe, getTheme, () => null);
+
+  // Not-found pages are rebuilt in the browser, which wipes the class the inline script set.
+  // Put the saved theme back before the page paints.
+  useLayoutEffect(() => {
+    const wanted = savedTheme();
+    if (getTheme() !== wanted) {
+      document.documentElement.classList.toggle("dark", wanted === "dark");
+      listeners.forEach((listener) => listener());
+    }
+  }, []);
 
   const label = theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
 
@@ -38,7 +60,7 @@ export default function ThemeToggle() {
       onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
       aria-label={label}
       title={label}
-      className="rounded-md px-3 py-2 text-lg leading-none hover:bg-crimson-dark focus-visible:outline-2 focus-visible:outline-white"
+      className={`${headerButtonClass} text-lg leading-none`}
     >
       <span aria-hidden="true">{theme === "dark" ? "☀️" : "🌙"}</span>
     </button>

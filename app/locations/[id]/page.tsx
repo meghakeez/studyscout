@@ -29,7 +29,7 @@ export default async function LocationPage({ params }: PageProps<"/locations/[id
 
   return (
     <article className="mx-auto max-w-3xl">
-      <Link href="/" className="inline-flex items-center gap-1 py-2 text-sm font-medium text-accent-text hover:underline">
+      <Link href="/" className="inline-flex min-h-11 items-center gap-1 rounded-md py-2 text-sm font-medium text-accent-text hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text">
         <span aria-hidden="true">←</span> All study spots
       </Link>
 

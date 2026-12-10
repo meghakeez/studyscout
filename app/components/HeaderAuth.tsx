@@ -1,4 +1,5 @@
 import { getCurrentUser } from "@/lib/supabase/server";
+import { headerButtonClass } from "./headerStyles";
 import LoginLink from "./LoginLink";
 import LogoutButton from "./LogoutButton";
 
@@ -8,11 +9,13 @@ export default async function HeaderAuth() {
   if (!user) return <LoginLink />;
 
   return (
-    <div className="ml-1 flex items-center gap-2">
-      <span className="max-w-[12rem] truncate text-sm" title={user.email}>
+    <div className="flex items-center gap-2">
+      {/* Phones hide the email to keep the header short; screen readers still hear it. */}
+      <span className="sr-only sm:not-sr-only sm:max-w-[12rem] sm:truncate sm:text-sm" title={user.email}>
+        <span className="sr-only">Logged in as </span>
         {user.email}
       </span>
-      <LogoutButton className="min-h-11 rounded-md border border-current px-3 py-2 font-medium hover:bg-crimson-dark focus-visible:outline-2 focus-visible:outline-white" />
+      <LogoutButton className={`${headerButtonClass} border border-current px-3 font-medium`} />
     </div>
   );
 }

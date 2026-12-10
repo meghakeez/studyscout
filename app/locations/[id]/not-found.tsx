@@ -9,7 +9,7 @@ export default function LocationNotFound() {
       </p>
       <Link
         href="/"
-        className="mt-6 inline-block rounded-lg bg-crimson px-5 py-3 font-medium text-white hover:bg-crimson-dark"
+        className="mt-6 inline-flex min-h-12 items-center rounded-lg bg-crimson px-5 py-3 font-medium text-white hover:bg-crimson-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text"
       >
         See all study spots
       </Link>

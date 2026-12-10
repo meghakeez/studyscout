@@ -15,7 +15,7 @@ export default function Home() {
         </p>
         <Link
           href="/find"
-          className="mt-6 inline-block rounded-lg bg-crimson px-6 py-3 text-lg font-medium text-white hover:bg-crimson-dark sm:mt-8"
+          className="mt-6 inline-flex min-h-12 items-center rounded-lg bg-crimson px-6 py-3 text-lg font-medium text-white hover:bg-crimson-dark sm:mt-8 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text"
         >
           Find a Spot
         </Link>

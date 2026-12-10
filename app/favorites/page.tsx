@@ -6,6 +6,7 @@ import { getLocation, type Location } from "@/data/locations";
 import { getFavoriteState } from "@/lib/favorites";
 import FavoriteButton from "@/app/components/FavoriteButton";
 import LocationCard from "@/app/components/LocationCard";
+import { CardSkeleton } from "@/app/components/Skeletons";
 import { AlertIcon, HeartIcon } from "@/app/components/icons";
 
 export const metadata: Metadata = {
@@ -59,13 +60,13 @@ async function FavoritesList() {
         <div className="mt-6 flex w-full max-w-sm flex-col gap-3 sm:flex-row">
           <Link
             href="/"
-            className="flex min-h-12 flex-1 items-center justify-center rounded-lg bg-crimson px-4 py-3 text-base font-semibold text-white hover:bg-crimson-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crimson"
+            className="flex min-h-12 flex-1 items-center justify-center rounded-lg bg-crimson px-4 py-3 text-base font-semibold text-white hover:bg-crimson-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text"
           >
             Browse all spots
           </Link>
           <Link
             href="/find"
-            className="flex min-h-12 flex-1 items-center justify-center rounded-lg border border-line px-4 py-3 text-base font-medium text-foreground hover:bg-chip focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crimson"
+            className="flex min-h-12 flex-1 items-center justify-center rounded-lg border border-line px-4 py-3 text-base font-medium text-foreground hover:bg-chip focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text"
           >
             Find a Spot
           </Link>
@@ -82,7 +83,7 @@ async function FavoritesList() {
       <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {saved.map((location) => (
           <li key={location.id} className="flex">
-            <LocationCard location={location} heart={false}>
+            <LocationCard location={location} heart={false} headingLevel={2}>
               <FavoriteButton locationId={location.id} locationName={location.name} variant="remove" />
             </LocationCard>
           </li>
@@ -94,10 +95,13 @@ async function FavoritesList() {
 
 function ListSkeleton() {
   return (
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-hidden="true">
-      {[0, 1, 2].map((key) => (
-        <div key={key} className="h-80 rounded-xl border border-line bg-surface" />
-      ))}
+    <div role="status">
+      <span className="sr-only">Loading your favorites…</span>
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-hidden="true">
+        {[0, 1, 2].map((key) => (
+          <CardSkeleton key={key} />
+        ))}
+      </div>
     </div>
   );
 }

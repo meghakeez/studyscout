@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { FindSkeleton } from "@/app/components/Skeletons";
 import FindSpot from "./FindSpot";
 
 export const metadata: Metadata = {
@@ -18,7 +19,7 @@ export default function FindPage() {
         </p>
       </section>
       {/* Filters live in the URL and results depend on the current time, so this part renders in the browser. */}
-      <Suspense fallback={<p className="text-muted">Loading filters…</p>}>
+      <Suspense fallback={<FindSkeleton />}>
         <FindSpot />
       </Suspense>
     </>

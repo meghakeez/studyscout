@@ -30,7 +30,12 @@
   - `app/favorites/actions.ts` (`setFavorite`) re-checks the login, treats "already saved" (error 23505) as success and calls `refresh()`.
   - `/favorites` redirects logged-out visitors to `/login?next=/favorites`, lists saved spots with "Remove from favorites", and has a "No favorites yet" empty state.
   - The tester account has two saved spots from testing (Holland/Terrell, CUB Quiet Lounge).
-- **Next:** Loop 5, Polish (section 10).
+- **Loop 5 (Polish)** was approved, committed and pushed on 2026-12-10.
+  - Phone header is 2 rows (logo + 🌙 + login, then the 3 links spread evenly); the email is hidden on phones (screen readers still hear it). `app/components/NavLinks.tsx` marks the current page (`aria-current`, underline) behind `<Suspense>`; shared header classes live in `headerStyles.ts`. Every tap target is at least 44px.
+  - New `app/not-found.tsx` for unknown addresses (header, footer, two buttons). Not-found pages are rebuilt in the browser, which wiped the `dark` class, so `ThemeToggle` re-applies the saved theme on mount.
+  - Accessibility: "Skip to main content" link (`<main id="main">`), card names are h3 under a section heading (`LocationCard headingLevel`, Favorites uses 2), heart buttons keep one label ("Save X to favorites") with `aria-pressed`, focus outlines use `accent-text` (crimson was only 2:1 in dark mode), `prefers-reduced-motion` turns off transitions. Text contrast passes in both themes.
+  - Loading states: `app/components/Skeletons.tsx` (`CardSkeleton`, `FindSkeleton`) with screen-reader "Loading…" on Find a Spot, Favorites and Log in.
+- **Next:** Loop 6, Deploy to Vercel (section 10).
 - **Local preview:** `npm run dev -- --port 3100`, then open http://localhost:3100. Production check: `npm run build`, then `npm run start -- --port 3102`.
 - **GitHub:** https://github.com/meghakeez/studyscout (public, branch `master`)
 - **Vercel URL:** not deployed yet.
@@ -316,8 +321,8 @@ Each location gets a score based on the student's preferences:
 - [x] Commit and push.
 
 **Loop 5: Polish**
-- [ ] Mobile layout check, accessibility review and empty states.
-- [ ] Commit and push.
+- [x] Mobile layout check, accessibility review and empty states.
+- [x] Commit and push.
 
 **Loop 6: Deploy**
 - [ ] **You:** on Vercel, click Create Project, import the `studyscout` repo and deploy.
@@ -369,3 +374,4 @@ Every change Megha asks for gets added here with its date, so new chats know why
 | 2026-12-10 | Megha (Loop 3): grader test account created and saved in section 11 (`tester@studyscount.com`). |
 | 2026-12-10 | Megha (Loop 4): ran `supabase/schema.sql` in the Supabase SQL Editor and approved Favorites as built (heart on cards, Save/Saved on the detail page, `/favorites` sends logged-out visitors to log in). |
 | 2026-12-10 | Megha (Loop 3): the login boxes get a grey outline when clicked, not red, so it doesn't look like an error. Errors keep the red border. |
+| 2026-12-10 | Megha (Loop 5): approved all 14 polish fixes from the review (compact phone header, 44px taps, new 404 page, theme kept on not-found pages, skip link, heading order, heart labels, visible focus outlines, reduced motion, loading placeholders, login email wrapping). |

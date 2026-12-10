@@ -1,32 +1,34 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import HeaderAuth from "./HeaderAuth";
+import NavLinks, { NavLinkList } from "./NavLinks";
 import { loginLinkClass } from "./headerStyles";
 import ThemeToggle from "./ThemeToggle";
 
-const navLinks = [
-  { href: "/", label: "Directory" },
-  { href: "/find", label: "Find a Spot" },
-  { href: "/favorites", label: "Favorites" },
-];
-
+/**
+ * Phones: row 1 = logo + theme + login, row 2 = the three links spread evenly.
+ * Wider screens: everything on one row.
+ */
 export default function SiteHeader() {
   return (
     <header className="bg-crimson text-white">
-      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-4">
-        <Link href="/" className="text-2xl font-bold tracking-tight">
+      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-3 gap-y-1 px-4 py-2 sm:py-3">
+        <Link
+          href="/"
+          className="flex min-h-11 items-center rounded-md text-2xl font-bold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        >
           StudyScout
         </Link>
-        <nav aria-label="Main" className="flex flex-wrap items-center gap-1 text-base">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="rounded-md px-3 py-2 hover:bg-crimson-dark focus-visible:outline-2 focus-visible:outline-white"
-            >
-              {link.label}
-            </Link>
-          ))}
+        <nav
+          aria-label="Main"
+          className="order-last flex w-full items-center gap-1 sm:order-none sm:ml-auto sm:w-auto"
+        >
+          {/* Reads the URL to mark the current page; until then the links show unmarked. */}
+          <Suspense fallback={<NavLinkList />}>
+            <NavLinks />
+          </Suspense>
+        </nav>
+        <div className="flex items-center gap-1">
           <ThemeToggle />
           {/* Reads the login cookie, so it streams in; until then it looks logged out. */}
           <Suspense
@@ -38,7 +40,7 @@ export default function SiteHeader() {
           >
             <HeaderAuth />
           </Suspense>
-        </nav>
+        </div>
       </div>
     </header>
   );

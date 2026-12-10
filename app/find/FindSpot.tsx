@@ -50,7 +50,7 @@ function Segmented<T extends string | number | boolean>({
               />
               <label
                 htmlFor={id}
-                className="flex min-h-11 cursor-pointer items-center justify-center rounded-lg border border-line bg-surface px-2 text-center text-sm font-medium text-foreground transition hover:border-crimson peer-checked:border-crimson peer-checked:bg-crimson peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-crimson peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background"
+                className="flex min-h-11 cursor-pointer items-center justify-center rounded-lg border border-line bg-surface px-2 text-center text-sm font-medium text-foreground transition hover:border-crimson peer-checked:border-crimson peer-checked:bg-crimson peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-accent-text peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background"
               >
                 {option.label}
               </label>
@@ -172,14 +172,14 @@ function FilterForm({
         {/* On phones the results sit below the form, so give a quick way down to them. */}
         <a
           href="#results"
-          className="flex min-h-11 flex-1 items-center justify-center rounded-lg bg-crimson px-4 font-medium text-white hover:bg-crimson-dark lg:hidden"
+          className="flex min-h-11 flex-1 items-center justify-center rounded-lg bg-crimson px-4 font-medium text-white hover:bg-crimson-dark lg:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text"
         >
           {resultCount === null ? "See results" : `See ${resultCount} result${resultCount === 1 ? "" : "s"}`}
         </a>
         <button
           type="button"
           onClick={onClear}
-          className="min-h-11 flex-1 rounded-lg border border-line px-4 font-medium text-foreground hover:border-crimson hover:text-accent-text"
+          className="min-h-11 flex-1 rounded-lg border border-line px-4 font-medium text-foreground hover:border-crimson hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text"
         >
           Clear filters
         </button>
@@ -244,7 +244,7 @@ export default function FindSpot() {
             <button
               type="button"
               onClick={() => setFilters(DEFAULT_FILTERS)}
-              className="mt-4 min-h-11 rounded-lg bg-crimson px-5 font-medium text-white hover:bg-crimson-dark"
+              className="mt-4 min-h-11 rounded-lg bg-crimson px-5 font-medium text-white hover:bg-crimson-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text"
             >
               Clear filters
             </button>

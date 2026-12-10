@@ -37,9 +37,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="flex min-h-full flex-col font-sans">
+        {/* Keyboard users can jump past the header. Hidden until it gets focus. */}
+        <a
+          href="#main"
+          className="sr-only rounded-md bg-surface font-medium text-accent-text shadow-lg focus:not-sr-only focus:fixed focus:left-4 focus:top-2 focus:z-50 focus:px-4 focus:py-3 focus:outline-2 focus:outline-offset-2 focus:outline-accent-text"
+        >
+          Skip to main content
+        </a>
         <SiteHeader />
         <FavoritesProvider state={favorites}>
-          <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8">{children}</main>
+          <main id="main" tabIndex={-1} className="mx-auto w-full max-w-5xl flex-1 px-4 py-6 focus:outline-none sm:py-8">
+            {children}
+          </main>
         </FavoritesProvider>
         <SiteFooter />
       </body>
