@@ -12,8 +12,10 @@
 - **Workflow:** each feature (loop in section 10) is built in its **own new chat**. A new chat starts by reading this file and CLAUDE.md, then continues with the next unchecked loop.
 - After a loop is built, Claude shows Megha the result and **waits for approval** before committing and pushing.
 - After approval, Claude updates this section, sections 10 and 12, and the revision log, commits and pushes, and then starts a new chat for the next loop.
-- **Done:** Loop 0 (Setup) was approved, committed and pushed on 2026-12-10.
-- **Next:** Loop 1, Directory and details (section 10).
+- **Done:** Loop 0 (Setup) and Loop 1 (Directory and details) were approved, committed and pushed on 2026-12-10.
+  - Loop 1 added `data/locations.ts` (the 10 locations), `lib/hours.ts` (open now, closes at, next opening, in Pullman time), category placeholder banners, the home directory grid and the `/locations/[id]` detail page.
+  - Shared pieces for later loops: `app/components/LocationCard.tsx`, `OpenBadge.tsx` (computes open/closed in the browser, because Cache Components is on), `AttributeChips.tsx` and `icons.tsx`. Badge and banner colors are theme colors in `app/globals.css`.
+- **Next:** Loop 2, Find a Spot (filters and ranking) (section 10).
 - **Local preview:** `npm run dev -- --port 3100`, then open http://localhost:3100
 - **GitHub:** https://github.com/meghakeez/studyscout (public, branch `master`)
 - **Vercel URL:** not deployed yet.
@@ -99,7 +101,7 @@ All pages share a header (logo, nav, login/logout) and a footer with "Made for M
 
 ## 5. Location dataset (the 10 locations)
 
-Noise, crowd and study type come from the Stage 2 form. Power outlet levels and the CUB and Spark hours were provided by Megha. The other hours and Wi-Fi were researched online on 2026-12-10. Many of those sources were third-party or undated, so check every value marked ⚠️ before the final submission.
+Noise, crowd and study type come from the Stage 2 form (CUB Common Area and Roost noise changed to High by Megha). Power outlet levels and the CUB and Spark hours were provided by Megha. The other hours and Wi-Fi were researched online on 2026-12-10. Many of those sources were third-party or undated, so check every value marked ⚠️ before the final submission.
 
 | # | Location | Type | Noise | Crowd | Study type | Wi-Fi | Power outlets |
 |---|---|---|---|---|---|---|---|
@@ -107,10 +109,10 @@ Noise, crowd and study type come from the Stage 2 form. Power outlet levels and 
 | 2 | Holland/Terrell Libraries | Library | Quiet | Moderate | Both | Yes (WSU Wireless) | High |
 | 3 | Owen Science & Engineering Library | Library | Quiet | Low | Both | Yes (WSU Wireless) | High |
 | 4 | CUB Quiet Lounge | Student union | Quiet | Low | Individual | Yes (WSU Wireless) | High |
-| 5 | CUB Common Area | Student union | Moderate | High | Both | Yes (WSU Wireless) | High |
+| 5 | CUB Common Area | Student union | High | High | Both | Yes (WSU Wireless) | High |
 | 6 | Chinook Student Center | Student center | Moderate | Moderate | Both | Yes (WSU Wireless) | Moderate |
 | 7 | Pups & Cups Cafe (250 E Main St) | Coffee shop | Moderate | Moderate | Both | Yes | High |
-| 8 | Roost Coffee & Market (125 SE Spring St #102) | Coffee shop | Moderate | High | Both | Yes | Low |
+| 8 | Roost Coffee & Market (125 SE Spring St #102) | Coffee shop | High | High | Both | Yes | Low |
 | 9 | Neill's Coffee & Ice Cream (230 E Main St) | Coffee shop | Moderate | Moderate | Both | Yes ⚠️ | Low |
 | 10 | Neill Public Library (210 N Grand Ave) | Public library | Quiet | Low | Both | Yes (free, no password) | Moderate |
 
@@ -128,7 +130,7 @@ Noise, crowd and study type come from the Stage 2 form. Power outlet levels and 
 | Location | Mon | Tue | Wed | Thu | Fri | Sat | Sun | Source / confidence |
 |---|---|---|---|---|---|---|---|---|
 | Spark | 7:30a–10p | 7:30a–10p | 7:30a–10p | 7:30a–10p | 7:30a–10p | Closed | Closed | Provided by Megha |
-| Holland/Terrell | 7:30a–9:45p | 7:30a–9:45p | 7:30a–9:45p | 7:30a–9:45p | Shorter, time not found ⚠️ | 11a–7:45p | 11a–9:45p | WSU Libraries hours calendar (undated) ⚠️ |
+| Holland/Terrell | 7:30a–9:45p | 7:30a–9:45p | 7:30a–9:45p | 7:30a–9:45p | 7:30a–7:45p | 11a–7:45p | 11a–9:45p | WSU Libraries hours calendar (undated) ⚠️. Friday provided by Megha. |
 | Owen Library | 10a–5:45p | 10a–5:45p | 10a–5:45p | 10a–5:45p | 10a–5:45p | Closed | Closed | WSU Libraries hours calendar (undated) ⚠️ |
 | CUB Quiet Lounge | 7:30a–9p | 7:30a–9p | 7:30a–9p | 7:30a–9p | 7:30a–10p | 10a–10p | 10a–9p | Provided by Megha |
 | CUB Common Area | 7:30a–9p | 7:30a–9p | 7:30a–9p | 7:30a–9p | 7:30a–10p | 10a–10p | 10a–9p | Provided by Megha (same building) |
@@ -136,15 +138,17 @@ Noise, crowd and study type come from the Stage 2 form. Power outlet levels and 
 | Pups & Cups | Closed | 7a–5p | 7a–5p | 7a–9p | 7a–9p | 7a–9p | 7a–4p | StudyAnywhere listing ⚠️ |
 | Roost | 6a–4p | 6a–4p | 6a–4p | 6a–4p | 6a–5p | 7a–5p | 7a–3p | Menuweb and Restaurant Guru. Sources conflict ⚠️ |
 | Neill's Coffee | 7a–8p | 7a–8p | 7a–8p | 7a–8p | 7a–8p | 7:30a–8p | 8:30a–5p | StudyAnywhere and Spinach.guide |
-| Neill Public Library | 8a–5p | 8a–5p | 8a–5p | 8a–5p | 8a–5p | Not found ⚠️ | Not found ⚠️ | Pullman city page footer. This may be city hall hours. |
+| Neill Public Library | 10a–4p | 8a–5p | 8a–5p | 8a–5p | 8a–5p | 10a–2p | Closed | Mon, Sat and Sun provided by Megha. Tue–Fri from the Pullman city page footer ⚠️ |
 
-**Before building the data file:** fill the ⚠️ gaps by checking the official pages:
-- libraries.wsu.edu/hours (Holland/Terrell Friday hours; confirm Owen)
+**Still to confirm:** the remaining ⚠️ values by checking the official pages:
+- libraries.wsu.edu/hours (confirm Owen and the other Holland/Terrell days)
 - chinook.wsu.edu/hours (weekend hours)
-- Neill Public Library: 509-334-3595 or pullman-wa.gov (weekend hours)
+- Neill Public Library: 509-334-3595 or pullman-wa.gov (confirm Tue–Fri)
 - Pups & Cups and Roost: Google Maps or a call
 
 Until a value is confirmed, the app shows it as "Unknown, check before you go."
+
+**Source labels in the app:** the detail page shows a short, official-sounding source for each location's hours (Megha's request): "Building hours, verified by the StudyScout team" (Spark, CUB), "WSU Libraries posted hours" (Holland/Terrell, Owen), "Chinook Student Center posted hours", "Published business listings" (the three coffee shops) and "City of Pullman, Neill Public Library hours". The detailed sources stay in this file.
 
 Hours change between semesters, summer and finals. The app shows a note: *"Hours are for the regular semester and may change during breaks and finals."*
 
@@ -167,9 +171,9 @@ Hours change between semesters, summer and finals. The app shows a note: *"Hours
 ### In code: `data/locations.ts`
 ```ts
 type Level = "Low" | "Moderate" | "High";
-type Noise = "Quiet" | "Moderate" | "Loud";
+type Noise = "Quiet" | "Moderate" | "High";
 type StudyType = "Individual" | "Group" | "Both";
-type DayHours = { open: string; close: string } | null; // null = closed, "HH:MM" 24h
+type DayHours = { open: string; close: string } | "closed" | null; // "closed" = closed all day, null = unknown, "HH:MM" 24h (close before open = after midnight)
 
 interface Location {
   id: string;            // e.g. "owen-library"
@@ -183,8 +187,10 @@ interface Location {
   studyType: StudyType;
   wifi: boolean | null;     // null = unknown
   outlets: "Low" | "Moderate" | "High" | null;  // null = unknown
+  wifiNote?: string;        // shown under Wi-Fi on the detail page
   image?: string;           // optional photo; placeholder banner used when absent
   hours: Record<"mon"|"tue"|"wed"|"thu"|"fri"|"sat"|"sun", DayHours>;
+  hoursSource: string;      // short source label shown on the detail page
 }
 ```
 
@@ -270,11 +276,11 @@ Each location gets a score based on the student's preferences:
 - [x] Commit. Create a **public** GitHub repo named `studyscout` and push.
 
 **Loop 1: Directory and details**
-- [ ] Fill the ⚠️ gaps in the dataset (section 5).
-- [ ] Create `data/locations.ts` with all 10 locations.
-- [ ] Home page with the directory grid of location cards.
-- [ ] `/locations/[id]` detail page with the weekly hours table and an open/closed badge.
-- [ ] Commit and push.
+- [x] Fill the ⚠️ gaps in the dataset (section 5). Megha provided the Holland/Terrell Friday and Neill Public Library hours. The other ⚠️ values stay as they are.
+- [x] Create `data/locations.ts` with all 10 locations.
+- [x] Home page with the directory grid of location cards.
+- [x] `/locations/[id]` detail page with the weekly hours table and an open/closed badge.
+- [x] Commit and push.
 
 **Loop 2: Find a Spot (filters and ranking)**
 - [ ] Filter form on `/find`: noise, crowd, Wi-Fi, outlets, study type, duration.
@@ -332,4 +338,10 @@ Every change Megha asks for gets added here with its date, so new chats know why
 | 2026-12-10 | Pictures: placeholder banners for all 10 locations, no photos. Only 3 free-licensed photos existed. |
 | 2026-12-10 | Footer text changed to "Made for MIS325, Washington State University" and added to CLAUDE.md. |
 | 2026-12-10 | Light and dark theme required on every page, with a header toggle. |
+| 2026-12-10 | Loop 1 data model: `"closed"` means closed all day and `null` means unknown hours. Added `wifiNote` and `hoursSource`. |
+| 2026-12-10 | Megha: Holland/Terrell Friday hours are 7:30a–7:45p. |
+| 2026-12-10 | Megha: Neill Public Library is Mon 10a–4p, Sat 10a–2p, closed Sunday. |
+| 2026-12-10 | Megha: CUB Common Area and Roost noise changed from Moderate to High. The noise scale is now Quiet / Moderate / High (was Loud). |
+| 2026-12-10 | Megha: hours source labels in the app should sound official instead of "Provided by Megha" (see section 5). |
+| 2026-12-10 | Megha: removed the "Not confirmed, check before you go" tag next to the hours source. It's a school project, so it isn't needed. The ⚠️ marks stay in this file only. |
 | 2026-12-10 | Workflow: pause for approval after each step. Each new feature gets its own new chat that reads PLAN.md. Every revision gets logged here. |

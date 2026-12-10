@@ -12,6 +12,21 @@
   --crimson: #981e32;
   --crimson-dark: #7a1828;
   --accent-text: #981e32;
+  /* Status badges: tinted background + readable text */
+  --open-bg: #e6f4ea;
+  --open-text: #1e6b34;
+  --soon-bg: #fdf3d8;
+  --soon-text: #8a5a00;
+  --closed-bg: #eceef0;
+  --closed-text: #4a555c;
+  --chip: #f1f2f4;
+  /* Placeholder banner colors, one per category (white icons sit on top) */
+  --cat-library: #2f5d8a;
+  --cat-public-library: #4b6b3c;
+  --cat-coffee: #8a5a3c;
+  --cat-campus: #981e32;
+  --cat-union: #5e4b8b;
+  --cat-center: #2f7a78;
   color-scheme: light;
 }
 
@@ -24,6 +39,19 @@
   --crimson: #981e32;
   --crimson-dark: #7a1828;
   --accent-text: #f2909f;
+  --open-bg: #183824;
+  --open-text: #8fd6a5;
+  --soon-bg: #3d2f10;
+  --soon-text: #f3c969;
+  --closed-bg: #2a2f34;
+  --closed-text: #b8c0c5;
+  --chip: #262a2f;
+  --cat-library: #2a4f74;
+  --cat-public-library: #3e5932;
+  --cat-coffee: #6f4a32;
+  --cat-campus: #7a1828;
+  --cat-union: #4c3d73;
+  --cat-center: #256362;
   color-scheme: dark;
 }
 
@@ -36,6 +64,19 @@
   --color-crimson: var(--crimson);
   --color-crimson-dark: var(--crimson-dark);
   --color-accent-text: var(--accent-text);
+  --color-open-bg: var(--open-bg);
+  --color-open-text: var(--open-text);
+  --color-soon-bg: var(--soon-bg);
+  --color-soon-text: var(--soon-text);
+  --color-closed-bg: var(--closed-bg);
+  --color-closed-text: var(--closed-text);
+  --color-chip: var(--chip);
+  --color-cat-library: var(--cat-library);
+  --color-cat-public-library: var(--cat-public-library);
+  --color-cat-coffee: var(--cat-coffee);
+  --color-cat-campus: var(--cat-campus);
+  --color-cat-union: var(--cat-union);
+  --color-cat-center: var(--cat-center);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
